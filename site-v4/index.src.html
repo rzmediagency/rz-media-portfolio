@@ -266,6 +266,10 @@ h2{font-size:clamp(2.2rem,6vw,5rem)}
 @media(min-width:1100px){.svc{height:330px}}
 
 #offer{padding:30px 0 70px}
+.price{margin-top:18px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border:1px solid var(--ac);border-radius:26px;padding:24px 26px;background:linear-gradient(120deg,rgba(59,156,255,.16),rgba(59,156,255,.03))}
+.price small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.price b{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;line-height:1}.price b i{font-style:normal;font-size:.5em;color:var(--mute);margin-left:4px}
+.pbtn{background:var(--ac);color:#02040a;font-weight:700;border-radius:99px;padding:14px 22px;white-space:nowrap;transition:transform .3s}.pbtn:hover{transform:scale(1.04)}
 .osub{margin-top:16px;color:#c1cad7;font-size:1.1rem}
 .og{display:grid;gap:12px;margin-top:30px}
 .of{position:relative;display:flex;gap:18px;align-items:flex-start;border:1px solid var(--line);border-radius:26px;padding:22px 20px;background:linear-gradient(165deg,#0c111a,#05070b);overflow:hidden;transition:transform .5s var(--ez),border-color .4s,opacity .9s var(--ez)}
@@ -298,6 +302,7 @@ h2{font-size:clamp(2.2rem,6vw,5rem)}
 .tops{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .tops u{text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:4px}
 .tops span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.vnote{margin-top:12px;font-size:12px;color:var(--mute)}
 .tops span::before{content:"▶ ";color:var(--ac);font-size:10px}
 .curve{width:100%;height:100px;display:block;overflow:visible}
 .curve .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s .4s var(--ez);filter:drop-shadow(0 0 8px rgba(59,156,255,.8))}
@@ -397,7 +402,7 @@ blockquote{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-
   <div class="rtop"><span class="chip" data-en="Organic · No ad spend">Organique · Sans pub</span></div>
   <div class="v40g">
    <div><small data-en="Organic views">Vues organiques</small><b class="vb" data-c="40">0M+</b>
-    <div class="tops"><u data-en="Top Reels">Meilleurs Reels</u><span>16M</span><span>7M</span><span>2.5M</span><span>600K</span></div></div>
+    <div class="tops"><u data-en="Top Reels">Meilleurs Reels</u><span>16M</span><span>7M</span><span>2.5M</span><span>600K</span></div><p class="vnote" data-en="Across all our clients' accounts.">Sur l'ensemble des comptes de nos clients.</p></div>
    <svg class="curve" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b9cff" stop-opacity=".45"/><stop offset="1" stop-color="#3b9cff" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M0,140 C80,136 120,128 170,112 C230,92 260,70 310,40 C345,20 375,10 400,6 L400,150 L0,150Z" fill="url(#cg)"/><path class="ln" pathLength="1" d="M0,140 C80,136 120,128 170,112 C230,92 260,70 310,40 C345,20 375,10 400,6" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
   </div>
  </article>
@@ -443,6 +448,7 @@ blockquote{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-
    <p data-en="When someone searches Google for your service, you are the one they find.">Quand quelqu'un cherche votre service sur Google, c'est vous qu'il trouve.</p>
    <div class="op"><b data-en="$1,955 in ads">1 955 $ en pub</b><i>→</i><b class="hi" data-en="$40,000 in sales">40 000 $ en ventes</b></div></div></article>
  </div>
+ <div class="price rv"><div><small data-en="Plans">Forfaits</small><b data-en="From $1,500&lt;i&gt;/month&lt;/i&gt;">À partir de 1 500 $<i>/mois</i></b></div><a class="pbtn" href="#cta" data-h data-en="Book an 11-min call →">Réserver un appel de 11 min →</a></div>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -505,7 +511,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;
  $('#lang').innerHTML=l==='fr'?'<b>FR</b> / EN':'FR / <b>EN</b>';
  $$('b[data-n]').forEach(b=>{if(b.dataset.static!==undefined||b.dataset.done)b.textContent=money(+b.dataset.n);else b.textContent=money(0)});
  buildTick();try{localStorage.setItem('rz-lang',l)}catch(e){}}
-function buildTick(){const w=['Car Healers','Roofstar','MSS Tire Shine','Crêpes en Rose','Shawarma Moods','Cars & Coffee','Lamborghini Montréal','Cordonnerie Confort Atelier','Maison Godefroi'];
+function buildTick(){const w=['Car Healers','Roofstar','MSS Tire Shine','Crêpes en Rose','Shawarma Moods','Cars & Coffee','Lamborghini Montréal','Cordonnerie Confort Atelier','Maison Godefroi','Alliage Perçage','The Motion Lash'];
  $('#tick').innerHTML=[...w,...w,...w,...w].map(x=>`<span>${x.replace('&','&amp;')}</span>`).join('')}
 $('#lang').onclick=()=>setLang(lang==='fr'?'en':'fr');
 let saved='fr';try{saved=localStorage.getItem('rz-lang')||'fr'}catch(e){}
@@ -544,7 +550,7 @@ $$('.svc').forEach((s,i)=>{s.style.transitionDelay=(i%4)*90+'ms';s.addEventListe
 if(fine)$$('.of').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--gx',e.clientX-r.left+'px');c.style.setProperty('--gy',e.clientY-r.top+'px')}));
 
 /* ---------- WebGL hero ---------- */
-const CL=['godefroi-01','carhealers-08','msstireshine-01','roofstar-01','shawarmamoods-02','confort-01','crepesenrose-01','carhealers-07','events-01','roofstar-03'];
+const CL=['carhealers-04','carhealers-08','msstireshine-01','roofstar-01','shawarmamoods-02','confort-01','carhealers-01','carhealers-07','events-01','cyrus-urus'];
 let GL=null;
 function initGL(){
  const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:!mob,alpha:true,powerPreference:'high-performance'});
@@ -651,12 +657,19 @@ requestAnimationFrame(loop);
   if(k<1)return requestAnimationFrame(f);
   setTimeout(()=>{L.classList.add('out');document.body.classList.remove('lock');document.body.classList.add('ready');lenis&&lenis.start();GL&&GL.start();setTimeout(()=>L.remove(),1100)},250)})(t0)}
 
+/* ---------- tracking (fill IDs to turn on) ---------- */
+const META_PIXEL='',GA4='';
+if(META_PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',META_PIXEL);fbq('track','PageView')}
+if(GA4){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA4;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA4)}
+function trackLead(){try{if(window.fbq)fbq('track','Lead');if(window.gtag)gtag('event','generate_lead')}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(a){try{if(window.fbq)fbq('track','Contact');if(window.gtag)gtag('event','phone_click')}catch(_){}}});
+
 /* ---------- form ---------- */
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=new FormData(f),nm=(d.get('name')||'').toString().trim(),bt=$('#fbtn');
  if(!nm||!d.get('business')||!d.get('phone')){f.querySelector('input:invalid').focus();return}
  bt.textContent=lang==='fr'?'Envoi…':'Sending…';
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d});const j=await r.json();if(!j.success)throw 0;
-  $('#ok').textContent=lang==='fr'?`Reçu, ${nm}! On vous appelle pour fixer vos 11 minutes.`:`Got it, ${nm}! We'll call you to set your 11 minutes.`;f.classList.add('sent')}
+  $('#ok').textContent=lang==='fr'?`Reçu, ${nm}! On vous appelle pour fixer vos 11 minutes.`:`Got it, ${nm}! We'll call you to set your 11 minutes.`;f.classList.add('sent');trackLead()}
  catch(err){bt.textContent=lang==='fr'?'Erreur. Appelez-nous : 514-606-3668':'Error. Call us: 514-606-3668'}});
 })();
 </script>
