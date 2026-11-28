@@ -603,7 +603,7 @@ function initGL(){
 try{if(!window.THREE)throw 0;initGL()}catch(e){document.documentElement.classList.add('nogl');$('#gl').style.display='none';GL=null}
 
 /* ---------- portfolio ring ---------- */
-const PF=[['godefroi-01','600K'],['carhealers-08','164K'],['msstireshine-01','2M'],['shawarmamoods-02','110K'],['confort-01','18K'],['roofstar-01','3K'],['crepesenrose-01','12.8K'],['events-01','2.9K']];
+const PF=[['carhealers-04',''],['msstireshine-01','2M'],['raffi-chanel',''],['carhealers-08','164K'],['cyrus-urus','1.6K'],['shawarmamoods-02','110K'],['carhealers-01','5.3K'],['confort-01','18K'],['roofstar-01','3K'],['events-01','2.9K']];
 const ring=$('#ring'),stage=$('#stage');
 ring.innerHTML=PF.map(([n,v])=>`<div class="pc" style="background-image:url(media/${n}.jpg)"><video muted loop playsinline preload="none" data-src="media/ring/${n}.mp4"></video>${v?`<span class="v">${v}</span>`:''}<i class="dk"></i></div>`).join('');
 const pcs=$$('.pc',ring),PN=pcs.length,ST=360/PN,dks=pcs.map(c=>c.querySelector('.dk')),dkv=pcs.map(()=>-1);let rT=0;let rad=400,ang=0,vel=0,drag=false,lx=0,ringOn=false,front=-1,rLoud=false,dx0=0;
