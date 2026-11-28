@@ -186,13 +186,20 @@ html.nogl .pin{background:url(media/showreel.jpg) center/cover}
 .pc video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .pc .v{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;letter-spacing:.06em;background:rgba(4,6,10,.7);backdrop-filter:blur(8px);border-radius:99px;padding:6px 11px}
 .pc .v::before{content:"▶ ";color:var(--ac)}
-.dragh{text-align:center;margin-top:26px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.rsnd{display:flex;align-items:center;gap:10px;margin:30px auto 0;background:rgba(4,6,10,.72);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:12px 18px;font-weight:700;font-size:14px;color:var(--fg);transition:background .3s,color .3s,border-color .3s}
+.rsnd:hover,.rsnd.on{background:var(--ac);color:#02040a;border-color:var(--ac)}
+.dragh{text-align:center;margin-top:18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 
 /* founders */
 #team{padding:90px 0 130px}
 .tg{display:grid;gap:44px;align-items:center}
-.tv{position:relative;width:min(100%,400px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin-inline:auto;transform:perspective(1200px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s var(--ez);box-shadow:0 50px 120px -40px rgba(59,156,255,.45)}
+.tvs{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,560px);margin-inline:auto;padding-bottom:40px}
+.tv{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#0b0f16;cursor:pointer;box-shadow:0 50px 120px -40px rgba(59,156,255,.45);transition:border-color .3s}
+.tv:nth-child(2){transform:translateY(40px)}
 .tv video{width:100%;height:100%;object-fit:cover;display:block}
+.tv .nm{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;letter-spacing:.06em;background:rgba(4,6,10,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:6px 11px}
+.tv .nm::after{content:" \1F507";font-size:11px}.tv.loud .nm::after{content:" \1F50A"}
+.tv.loud{border-color:var(--ac)}
 .tt p{margin-top:24px;color:#c1cad7;font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:540px}
 .who{display:grid;gap:12px;margin-top:34px}
 .who div{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
@@ -441,7 +448,8 @@ blockquote{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-
  <div class="whead"><div><span class="eyebrow rv" data-en="Work">Projets</span><h2 class="io"><span class="mask"><span data-en="Grab it. &lt;em&gt;Spin it.&lt;/em&gt;">Attrapez. <em>Tournez.</em></span></span></h2></div><p class="rv" data-en="Real Reels shot for local businesses. Drag to spin.">Des vrais Reels tournés pour des entreprises locales. Glissez pour faire tourner.</p></div>
 </div>
  <div class="stage" id="stage"><div id="ring"></div></div>
- <div class="dragh" data-en="← Drag →">← Glissez →</div>
+ <button class="rsnd" id="rsnd" type="button" data-h><span class="eq"><i></i><i></i><i></i></span><b id="rsndt" data-en="Tap for sound">Activer le son</b></button>
+ <div class="dragh" data-en="← Drag · tap a video for sound →">← Glissez · touchez une vidéo pour le son →</div>
 </section>
 
 <section id="team"><div class="wrap tg">
@@ -451,7 +459,10 @@ blockquote{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-
   <p class="rv" data-en="Two guys from here, on every project. No account managers, no handoffs. The people you meet are the people who film, edit and run your ads.">Deux gars d'ici, sur chaque projet. Pas de gestionnaire de compte, pas d'intermédiaire. Ceux que vous rencontrez sont ceux qui filment, montent et gèrent vos pubs.</p>
   <div class="who rv"><div><b>Ryan</b><span data-en="Shoots · your main contact">Tournage · votre contact principal</span></div><div><b>Yafet</b><span data-en="Editing · ads · strategy">Montage · pubs · stratégie</span></div><div><b data-en="Us">Nous</b><span data-en="Laval / Montréal · French and English">Laval / Montréal · français et anglais</span></div></div>
  </div>
- <div class="tv rv" id="tv"><video muted loop playsinline preload="none" poster="media/team-01-intro.jpg" data-src="media/team-01-intro.mp4"></video></div>
+ <div class="tvs rv" id="tvs">
+  <div class="tv"><video muted loop playsinline preload="none" poster="media/team-04-ep01.jpg" data-src="media/team-04-ep01.mp4"></video><span class="nm">Yafet</span></div>
+  <div class="tv"><video muted loop playsinline preload="none" poster="media/team-02-clients.jpg" data-src="media/team-02-clients.mp4"></video><span class="nm">Ryan</span></div>
+ </div>
 </div></section>
 
 <section id="cta"><div class="wrap cg">
@@ -520,8 +531,6 @@ if(fine){document.documentElement.classList.add('cur');const c1=$('#c1'),c2=$('#
  $$('[data-mag]').forEach(b=>{const p=b.parentElement;
   p.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.35}px,${(e.clientY-r.top-r.height/2)*.45}px)`;b.style.transition='transform .15s'});
   p.addEventListener('mouseleave',()=>{b.style.transition='transform .7s cubic-bezier(.2,1.6,.3,1)';b.style.transform=''})});
- const tv=$('#tv');tv.addEventListener('mousemove',e=>{const r=tv.getBoundingClientRect();tv.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');tv.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')});
- tv.addEventListener('mouseleave',()=>{tv.style.setProperty('--ry','0deg');tv.style.setProperty('--rx','0deg')});
 }else{addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=cl(e.gamma/30,-1,1);my=cl((e.beta-45)/30,-1,1)})}
 
 /* ---------- reveals + counters ---------- */
@@ -584,21 +593,31 @@ try{if(!window.THREE)throw 0;initGL()}catch(e){document.documentElement.classLis
 const PF=[['godefroi-01','600K'],['carhealers-08','164K'],['msstireshine-01','2M'],['shawarmamoods-02','110K'],['confort-01','18K'],['roofstar-01','3K'],['crepesenrose-01','12.8K'],['events-01','2.9K']];
 const ring=$('#ring'),stage=$('#stage');
 ring.innerHTML=PF.map(([n,v])=>`<div class="pc" style="background-image:url(media/${n}.jpg)"><video muted loop playsinline preload="none" data-src="media/${n}.mp4"></video>${v?`<span class="v">${v}</span>`:''}</div>`).join('');
-const pcs=$$('.pc',ring),PN=pcs.length,ST=360/PN;let rad=400,ang=0,vel=0,drag=false,lx=0,ringOn=false,front=-1;
+const pcs=$$('.pc',ring),PN=pcs.length,ST=360/PN;let rad=400,ang=0,vel=0,drag=false,lx=0,ringOn=false,front=-1,rLoud=false,dx0=0;
+const rsnd=$('#rsnd'),rsndt=$('#rsndt');
+function rSet(on){rLoud=on;rsnd.classList.toggle('on',on);rsndt.textContent=on?(lang==='fr'?'Couper le son':'Mute'):(lang==='fr'?'Activer le son':'Tap for sound');
+ pcs.forEach((c,i)=>{const v=c.querySelector('video');v.muted=!(on&&i===front)});
+ if(on&&front>-1){const v=pcs[front].querySelector('video');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})}}
+rsnd.addEventListener('click',()=>rSet(!rLoud));
 function ringLay(){rad=Math.round(ring.offsetWidth/2/Math.tan(Math.PI/PN))+(mob?26:70);pcs.forEach((c,i)=>c.style.transform=`rotateY(${i*ST}deg) translateZ(${rad}px)`)}
 ringLay();addEventListener('resize',ringLay);
-stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;vel=0;stage.setPointerCapture&&stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;dx0=e.clientX;vel=0;stage.setPointerCapture&&stage.setPointerCapture(e.pointerId)});
 stage.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;vel=d*.3;ang+=vel});
+stage.addEventListener('pointerup',e=>{if(drag&&Math.abs(e.clientX-dx0)<6)rSet(!rLoud)});
 ['pointerup','pointercancel','pointerleave'].forEach(n=>stage.addEventListener(n,()=>drag=false));
-new IntersectionObserver(e=>{ringOn=e[0].isIntersecting;if(!ringOn&&front>-1){pcs[front].querySelector('video').pause()}},{threshold:.15}).observe(stage);
+new IntersectionObserver(e=>{ringOn=e[0].isIntersecting;if(!ringOn&&front>-1){pcs[front].querySelector('video').pause();if(rLoud)rSet(false)}else if(ringOn&&front>-1)pcs[front].querySelector('video').play().catch(()=>{})},{threshold:.15}).observe(stage);
 function ringTick(){if(!ringOn)return;if(!drag){ang+=vel;vel*=.94;if(Math.abs(vel)<.05)ang-=.07}
  ring.style.transform=`translateZ(${-rad}px) rotateY(${ang}deg)`;
  const f=((Math.round(-ang/ST)%PN)+PN)%PN;
  pcs.forEach((c,i)=>{const d=Math.cos((i*ST+ang)*Math.PI/180);c.style.filter=`brightness(${(.22+.78*Math.max(0,d)).toFixed(2)})`});
- if(f!==front){if(front>-1)pcs[front].querySelector('video').pause();front=f;const v=pcs[f].querySelector('video');if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}}
+ if(f!==front){if(front>-1){const o=pcs[front].querySelector('video');o.pause();o.muted=true}front=f;const v=pcs[f].querySelector('video');if(!v.src)v.src=v.dataset.src;v.muted=!rLoud;v.play().catch(()=>{})}}
 
 /* ---------- founders video ---------- */
-{const v=$('#tv video');new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()},{threshold:.3}).observe(v)}
+{const cs=[...document.querySelectorAll('#tvs .tv')],vs=cs.map(c=>c.querySelector('video'));
+ new IntersectionObserver(e=>{vs.forEach(v=>{if(e[0].isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})},{threshold:.3}).observe(document.getElementById('tvs'));
+ cs.forEach((c,i)=>c.addEventListener('click',()=>{const on=!c.classList.contains('loud');
+  cs.forEach((o,j)=>{o.classList.remove('loud');vs[j].muted=true});
+  if(on){c.classList.add('loud');const v=vs[i];if(!v.src)v.src=v.dataset.src;v.muted=false;v.currentTime=0;v.play().catch(()=>{})}}))}
 
 /* ---------- testimonial ---------- */
 {const v=$('#tvid'),b=$('#snd'),bt=$('#sndt'),bar=$('#pbar'),f=$('.pvf');let loud=false;
